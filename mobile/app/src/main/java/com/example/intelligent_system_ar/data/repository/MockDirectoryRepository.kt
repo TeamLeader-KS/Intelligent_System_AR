@@ -6,7 +6,8 @@ import com.example.intelligent_system_ar.data.model.Workshop
 import com.example.intelligent_system_ar.data.model.canRepair
 import kotlinx.coroutines.delay
 
-/** ВРЕМЕННАЯ заглушка вместо сервера. У каждого цеха свои должности и свои сотрудники. */
+// ВРЕМЕННАЯ заглушка вместо сервера. У каждого цеха свои должности и свои сотрудники
+
 class MockDirectoryRepository : DirectoryRepository {
 
     private val workshops = listOf(Workshop(1, "Цех 1"), Workshop(2, "Цех 2"), Workshop(3, "Цех 3"))

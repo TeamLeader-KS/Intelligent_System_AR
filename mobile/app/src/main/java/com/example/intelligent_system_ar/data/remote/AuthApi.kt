@@ -6,7 +6,8 @@ import retrofit2.http.Body
 import retrofit2.http.POST
 
 interface AuthApi {
-    /** Вход сотрудника: логин и пароль выдаёт администратор. */
+    // Вход сотрудника: логин и пароль выдаёт администратор
+
     @POST("auth/token")
     suspend fun login(@Body body: LoginRequest): TokenResponse
 }

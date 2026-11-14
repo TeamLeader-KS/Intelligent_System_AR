@@ -74,25 +74,49 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         if (StaffSource.USE_MOCK) MockDirectoryRepository()
         else ServerDirectoryRepository(api = { api }, token = { accessToken })
 
-    /** Оборудование выбранного цеха. В режиме заглушки не фильтруем: id цехов заглушки не совпадают с серверными. */
+    // Оборудование выбранного цеха. В режиме заглушки не фильтруем: id цехов заглушки не совпадают с серверными
     val visibleEquipment: List<EquipmentDto>
         get() = if (StaffSource.USE_MOCK || userState.workshopId == 0) equipment
         else equipment.filter { it.workshopId == userState.workshopId }
 
+    // TODO рналадить связь с сервером
+//    fun login(address: String, login: String, password: String) {
+//        if (isLoggingIn) return
+//        val normalized = try {
+//            ServerConfig.normalize(address)
+//        } catch (e: IllegalArgumentException) {
+//            loginError = e.message
+//            return
+//        }
+//        serverUrl = normalized
+//        api = ApiClient.create(normalized, getApplication())
+//        tokenStore.clear()
+//        prefs.edit().putString("server_url", normalized).remove("access_token").apply()
+//        authenticate { client ->
+//            AuthRepository(client, tokenStore).login(login.trim(), password).getOrThrow().let { it.accessToken to it.user }
+//        }
+//    }
+
     fun login(address: String, login: String, password: String) {
         if (isLoggingIn) return
-        val normalized = try {
-            ServerConfig.normalize(address)
-        } catch (e: IllegalArgumentException) {
-            loginError = e.message
-            return
-        }
-        serverUrl = normalized
-        api = ApiClient.create(normalized, getApplication())
-        tokenStore.clear()
-        prefs.edit().putString("server_url", normalized).remove("access_token").apply()
-        authenticate { client ->
-            AuthRepository(client, tokenStore).login(login.trim(), password).getOrThrow().let { it.accessToken to it.user }
+        isLoggingIn = true
+        loginError = null
+
+        viewModelScope.launch {
+            // Просто делаем вид, что сервер ответил "Успешно"
+            kotlinx.coroutines.delay(300)
+
+            userState = UserState(
+                login = login,
+                employeeId = 1,
+                employeeName = "Мастер (Оффлайн)",
+                role = "Мастер",
+                workshopId = 1,
+                workshop = "Цех 1"
+            )
+            accessToken = "offline_mock_token" // Даем фейковый токен, чтобы открылась камера
+
+            isLoggingIn = false
         }
     }
 
@@ -225,7 +249,6 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun consumeEvent() { event = null }
 
     // ---------- Смена цеха / должности / ФИО после входа ----------
     // Логин и пароль вводятся один раз. Дальше сотрудник просто выбирает: цех -> должность -> Ф.И.О.
@@ -280,7 +303,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             workshop = workshop.name
         )
         saveActing()
-        event = "Теперь работает: ${employee.name}"
+        event = "Новый профиль: ${employee.name}"
     }
 
     private fun loadWorkshops() {
@@ -401,7 +424,19 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     init {
         // Старый открытый токен больше не используется; после обновления нужен вход.
         prefs.edit().remove("access_token").apply()
-        restoreSession()
+//        restoreSession()
+    }
+
+    // Функция для отправки отчета
+    fun sendReport(comment: String) {
+        // Здесь в будущем будет отправка на сервер.
+        // Пока просто имитируем задержку и показываем сообщение.
+        event = "Отчет отправлен мастеру цеха: $comment"
+    }
+
+    // Очистка сообщения
+    fun consumeEvent() {
+        event = null
     }
 }
 

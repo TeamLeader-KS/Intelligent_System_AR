@@ -3,7 +3,8 @@ package com.example.intelligent_system_ar.ui
 import com.example.intelligent_system_ar.data.local.Employee
 import com.example.intelligent_system_ar.data.model.Workshop
 
-/** Состояние окна регистрации: цех -> должность -> Ф.И.О. (каждый следующий список зависит от предыдущего). */
+// Состояние окна регистрации: цех -> должность -> Ф.И.О. (каждый следующий список зависит от предыдущего)
+
 data class RegistrationUi(
     val workshops: List<Workshop> = emptyList(),
     val roles: List<String> = emptyList(),

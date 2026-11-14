@@ -20,8 +20,6 @@ class MainActivity : ComponentActivity() {
         )
         setContent {
             Intelligent_System_ARTheme {
-                // Доступ к локальной сети (Android 17+) запрашивается только на экране входа,
-                // когда пользователь сам нажимает «Найти сервер в Wi-Fi». Приложение им больше не блокируется.
                 val viewModel: MainViewModel = viewModel()
                 CameraScreen(viewModel = viewModel)
             }

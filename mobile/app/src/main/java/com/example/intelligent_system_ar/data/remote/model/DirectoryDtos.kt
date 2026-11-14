@@ -7,7 +7,7 @@ data class WorkshopDto(
     @SerializedName("name") val name: String
 )
 
-/** Сотрудник цеха. Имя принимается и как full_name, и как name. */
+// Сотрудник цеха. Имя принимается и как full_name, и как name
 data class EmployeeDto(
     @SerializedName("id") val id: Int,
     @SerializedName(value = "full_name", alternate = ["name"]) val fullName: String,

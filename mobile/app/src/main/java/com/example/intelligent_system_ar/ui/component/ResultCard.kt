@@ -32,7 +32,8 @@ import com.example.intelligent_system_ar.ui.theme.ArTextPrimary
 import com.example.intelligent_system_ar.ui.theme.ArTextSecondary
 import com.example.intelligent_system_ar.ui.theme.statusColor
 
-/** Карточка оборудования. Тап по карточке — свернуть/развернуть рекомендации. */
+// Карточка оборудования. Тап по карточке — свернуть/развернуть рекомендации
+
 @Composable
 fun ResultCard(result: ScanResult, modifier: Modifier = Modifier) {
     val color = result.status.statusColor()

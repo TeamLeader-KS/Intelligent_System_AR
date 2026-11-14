@@ -55,12 +55,8 @@ fun LoginScreen(
         if (canSubmit) {
             focus.clearFocus()
 
-            // =========================================================
-            // ВНИМАНИЕ! АДРЕС СЕРВЕРА УКАЗАН ЗДЕСЬ!
-            // Для ЭМУЛЯТОРА оставь 10.0.2.2
-            // Для РЕАЛЬНОГО ТЕЛЕФОНА поменяй на IP твоего ПК (напр. 192.168.3.47)
-            // =========================================================
-            val hardcodedAddress = "http://10.0.2.2:8001/industrial-vision/api/v1/"
+            // ТУТ УЖЕ СТОИТ ТВОЙ IP-АДРЕС ДЛЯ ТЕЛЕФОНА
+            val hardcodedAddress = "http://192.168.3.47:8001/industrial-vision/api/v1/"
 
             onLogin(hardcodedAddress, login, password)
         }
@@ -96,8 +92,6 @@ fun LoginScreen(
                     style = MaterialTheme.typography.titleMedium,
                     textAlign = TextAlign.Center
                 )
-
-                // Поля "Адрес сервера" больше нет
 
                 CustomField(
                     value = login,

@@ -69,14 +69,16 @@ fun RegistrationDialog(
     onRetry: () -> Unit,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
-    modifier: Modifier = Modifier // Добавили modifier для единого стиля
+    modifier: Modifier = Modifier
 ) {
     Dialog(onDismissRequest = onDismiss) {
         Surface(
             shape = RoundedCornerShape(20.dp),
             color = Color.Transparent,
             border = null,
-            modifier = modifier // Применяем единый фон
+            modifier = Modifier
+                .fillMaxWidth()
+                .fillMaxHeight(0.55f)
         ) {
             Column(
                 modifier = Modifier
@@ -163,6 +165,7 @@ fun RegistrationDialog(
         }
     }
 }
+
 
 @Composable
 private fun DropdownField(

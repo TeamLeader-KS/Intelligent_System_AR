@@ -4,7 +4,8 @@ import com.example.intelligent_system_ar.data.local.Employee
 import com.example.intelligent_system_ar.data.model.Workshop
 import com.example.intelligent_system_ar.data.remote.DirectoryApi
 
-/** Цеха, должности и сотрудники с сервера. Токен берётся в момент запроса. */
+// Цеха, должности и сотрудники с сервера. Токен берётся в момент запроса
+
 class ServerDirectoryRepository(
     private val api: () -> DirectoryApi,
     private val token: () -> String?

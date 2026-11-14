@@ -18,13 +18,13 @@ import com.example.intelligent_system_ar.ui.theme.ArOnAccent
 import com.example.intelligent_system_ar.ui.theme.ArSurfaceHigh
 import com.example.intelligent_system_ar.ui.theme.ArTextSecondary
 
-/** Имя файла в res/drawable БЕЗ расширения. Android требует маленькие буквы: scanning.png */
+// Имя файла в res/drawable БЕЗ расширения. Android требует маленькие буквы: scanning.png
 private const val SCAN_ICON_NAME = "scanning"
 
-/** Отступ картинки от краёв кнопки. 0.dp — картинка занимает кнопку целиком. */
+// Отступ картинки от краёв кнопки. 0.dp — картинка занимает кнопку целиком
 private val SCAN_ICON_PADDING = 0.dp
 
-/** FillBounds — растянуть на всю кнопку. Crop — заполнить без искажения (края обрежутся). Fit — вписать с полями. */
+// FillBounds — растянуть на всю кнопку. Crop — заполнить без искажения (края обрежутся). Fit — вписать с полями
 private val SCAN_ICON_SCALE = ContentScale.FillBounds
 
 @Composable

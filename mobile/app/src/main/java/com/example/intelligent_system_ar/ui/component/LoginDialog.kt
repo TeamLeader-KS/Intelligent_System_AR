@@ -43,10 +43,10 @@ import com.example.intelligent_system_ar.ui.theme.ArTextPrimary
 import com.example.intelligent_system_ar.ui.theme.ArTextSecondary
 import com.example.intelligent_system_ar.ui.theme.StatusCritical
 
-/**
- * Вход сотрудника по логину и паролю (их выдаёт администратор).
- * Окно оформлено так же, как остальные: прозрачный Surface + menuBackground.
- */
+
+// Вход сотрудника по логину и паролю (их выдаёт администратор).
+// Окно оформлено так же, как остальные: прозрачный Surface + menuBackground.
+
 @Composable
 fun LoginDialog(
     state: LoginUi,
@@ -136,7 +136,8 @@ fun LoginDialog(
     }
 }
 
-/** Поле ввода в том же стиле, что и поля-списки регистрации. */
+// Поле ввода в том же стиле, что и поля-списки регистрации
+
 @Composable
 private fun LoginField(
     value: String,

@@ -6,11 +6,11 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.imageResource
 
-/**
- * Загружает картинку из res/drawable по имени файла (без расширения, строчными буквами).
- * Возвращает null, если файла нет или он не декодировался — тогда кнопка рисует запасной вариант.
- * Проект собирается и без картинки: ресурс ищется по имени, а не через R.drawable.
- */
+
+// Загружает картинку из res/drawable по имени файла (без расширения, строчными буквами).
+// Возвращает null, если файла нет или он не декодировался — тогда кнопка рисует запасной вариант.
+// Проект собирается и без картинки: ресурс ищется по имени, а не через R.drawable.
+
 @Composable
 fun rememberDrawableBitmap(name: String): ImageBitmap? {
     val context = LocalContext.current

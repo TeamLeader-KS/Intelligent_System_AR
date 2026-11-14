@@ -23,10 +23,9 @@ fun Modifier.menuBackground(): Modifier {
         }
 }
 
-/**
- * Аналог JavaFX: fitWidthProperty().bind() + fitHeightProperty().bind() + setPreserveRatio(false).
- * Жестко растягивает картинку под размер контейнера (игнорирует пропорции).
- */
+// Аналог JavaFX: fitWidthProperty().bind() + fitHeightProperty().bind() + setPreserveRatio(false).
+// Жестко растягивает картинку под размер контейнера (игнорирует пропорции).
+
 private fun DrawScope.drawImageFillBounds(image: ImageBitmap) {
     drawImage(
         image = image,

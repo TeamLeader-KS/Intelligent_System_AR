@@ -10,12 +10,12 @@ import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
-/**
- * Хранит access_token ТОЛЬКО в зашифрованном виде.
- * Ключ шифрования (AES-256) лежит в Android Keystore и не покидает устройство.
- * Токен действует 8 часов — после этого token() вернёт null и нужно войти заново.
- * Токен и пароль нигде не пишутся в логи.
- */
+
+// Хранит access_token ТОЛЬКО в зашифрованном виде.
+// Ключ шифрования (AES-256) лежит в Android Keystore и не покидает устройство.
+// Токен действует 8 часов — после этого token() вернёт null и нужно войти заново.
+// Токен и пароль нигде не пишутся в логи.
+
 class TokenStore(context: Context) {
 
     private val prefs = context.getSharedPreferences("auth_secure", Context.MODE_PRIVATE)
@@ -31,7 +31,7 @@ class TokenStore(context: Context) {
             .apply()
     }
 
-    /** Действующий токен или null (нет токена / истёк срок / не удалось расшифровать). */
+    // Действующий токен или null (нет токена / истёк срок / не удалось расшифровать)
     fun token(): String? {
         val iv = prefs.getString(KEY_IV, null) ?: return null
         val data = prefs.getString(KEY_TOKEN, null) ?: return null

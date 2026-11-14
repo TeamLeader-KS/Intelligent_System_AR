@@ -4,7 +4,8 @@ import com.example.intelligent_system_ar.data.auth.TokenStore
 import okhttp3.Interceptor
 import okhttp3.Response
 
-/** Добавляет «Authorization: Bearer <token>» ко всем запросам, кроме самого входа. */
+// Добавляет «Authorization: Bearer <token>» ко всем запросам, кроме самого входа
+
 class AuthInterceptor(private val tokenStore: TokenStore) : Interceptor {
 
     override fun intercept(chain: Interceptor.Chain): Response {

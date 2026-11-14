@@ -18,20 +18,20 @@ import com.example.intelligent_system_ar.ui.theme.ArOnAccent
 import com.example.intelligent_system_ar.ui.theme.ArSurfaceHigh
 import com.example.intelligent_system_ar.ui.theme.ArTextSecondary
 
-/** Имя файла в res/drawable БЕЗ расширения. Android требует маленькие буквы: screen_cleaning.png */
+// Имя файла в res/drawable БЕЗ расширения. Android требует маленькие буквы: screen_cleaning.png
 private const val CLEAR_ICON_NAME = "screen_cleaning"
 
-/** Отступ картинки от краёв кнопки. 0.dp — картинка занимает кнопку целиком. */
+// Отступ картинки от краёв кнопки. 0.dp — картинка занимает кнопку целиком
 private val CLEAR_ICON_PADDING = 0.dp
 
-/** FillBounds — растянуть на всю кнопку. Crop — заполнить без искажения (края обрежутся). Fit — вписать с полями. */
+// FillBounds — растянуть на всю кнопку. Crop — заполнить без искажения (края обрежутся). Fit — вписать с полями
 private val CLEAR_ICON_SCALE = ContentScale.FillBounds
 
-/**
- * Кнопка «Очистить экран».
- * Фон — бледно-оранжевый. Если картинки screen_cleaning нет или она не загрузилась,
- * кнопка остаётся просто оранжевой с крестиком — приложение не падает.
- */
+
+ // Кнопка «Очистить экран».
+ // Фон — бледно-оранжевый. Если картинки screen_cleaning нет или она не загрузилась,
+ // кнопка остаётся просто оранжевой с крестиком — приложение не падает.
+
 @Composable
 fun ClearScreenButton(
     enabled: Boolean,
