@@ -26,3 +26,5 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
+
+// TODO доработать отправку сообщений
